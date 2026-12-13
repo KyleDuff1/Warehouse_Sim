@@ -1,5 +1,5 @@
 import numpy as np
-from path_finding import PathFinding
+from robot_pathing.path_finding import PathFinding
 
 def create_warehouse():
     return np.array([
