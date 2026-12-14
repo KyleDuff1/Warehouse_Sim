@@ -25,8 +25,12 @@ class WaypointController:
         return distance < threshold
 
     def has_reached_angle(self, current_angle, target_angle, threshold=0.1):
-        angle_difference = abs(current_angle - target_angle)
-        return angle_difference < threshold
+        angle_difference = current_angle - target_angle
+        angle_difference = np.arctan2(
+            np.sin(angle_difference),
+            np.cos(angle_difference)
+        )
+        return abs(angle_difference) < threshold
 
     def compute_angle_to_waypoint(self, position, waypoint):
         delta_x = waypoint[0] - position[0]
